@@ -1,0 +1,2 @@
+.shell { display: flex; width: min(1200px, 96vw); height: min(780px, 92vh); background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+main { flex: 1; min-width: 0; height: 100%; }

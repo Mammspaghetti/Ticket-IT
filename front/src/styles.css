@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #141416;
+  --bg-sidebar: #111113;
+  --bg-hover: #222226;
+  --bg-active: #26262a;
+  --border: #2a2a2e;
+  --text: #ececee;
+  --text-muted: #8b8b93;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid; place-items: center;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: radial-gradient(ellipse at 15% 10%, #0f4c4a 0%, #07090d 55%);
+}

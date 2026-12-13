@@ -1,0 +1,68 @@
+<header class="page-header">
+  <div>
+    <h1>Tickets</h1>
+    <p>Manage tickets and track performance</p>
+  </div>
+  <div class="actions">
+    <button class="btn disabled" disabled title="Bientôt disponible">Export Ticket</button>
+    <button class="btn primary disabled" disabled title="Bientôt disponible">+ New Ticket</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="tabs">
+    @for (tab of tabs; track tab.key) {
+      <button type="button" [class.active]="activeTab() === tab.key" (click)="selectTab(tab.key)">
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+  <button class="btn ghost disabled" disabled title="Bientôt disponible">Filter</button>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="check"><input type="checkbox" [checked]="allPageSelected()" (change)="toggleAllOnPage()" aria-label="Tout sélectionner" /></th>
+        <th>Ticket ID</th>
+        <th>Subject</th>
+        <th>Assignee</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of pageTickets(); track t.id) {
+        <tr [class.selected]="selectedIds().has(t.id)">
+          <td class="check"><input type="checkbox" [checked]="selectedIds().has(t.id)" (change)="toggle(t)" [attr.aria-label]="'Sélectionner ' + ticketCode(t)" /></td>
+          <td class="muted">{{ ticketCode(t) }}</td>
+          <td class="subject">{{ t.title }}</td>
+          <td class="muted">{{ t.assignee }}</td>
+          <td><span class="category">{{ t.category }}</span></td>
+          <td><span class="priority" [class]="'priority ' + t.priority.toLowerCase()">{{ priorityLabels[t.priority] }}</span></td>
+          <td><span class="badge" [class]="'badge ' + t.status.toLowerCase()">{{ statusLabels[t.status] }}</span></td>
+          <td><button class="btn small disabled" disabled title="Bientôt disponible">...</button></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="8" class="empty">Aucun ticket</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selectedIds().size > 0) {
+  <div class="selection-bar">
+    <span>{{ selectedIds().size }} ticket(s) selected</span>
+    <button class="btn danger disabled" disabled title="Bientôt disponible">Delete</button>
+    <button class="link" (click)="clearSelection()">Cancel</button>
+  </div>
+}
+
+<footer class="pagination">
+  <button class="btn" (click)="changePage(-1)" [disabled]="page() === 1">Previous</button>
+  <span>Page {{ page() }} of {{ pageCount() }}</span>
+  <button class="btn" (click)="changePage(1)" [disabled]="page() === pageCount()">Next</button>
+</footer>
