@@ -1,0 +1,16 @@
+services:
+  back:
+    build:
+      context: ../back
+      dockerfile: ../docker/back.Dockerfile
+    ports:
+      - "8080:8080"   # API : http://localhost:8080
+
+  front:
+    build:
+      context: ../front
+      dockerfile: ../docker/front.Dockerfile
+    ports:
+      - "4200:80"     # Application : http://localhost:4200
+    depends_on:
+      - back

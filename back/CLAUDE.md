@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Ticket-IT is a Spring Boot 4.2 REST API for managing the lifecycle of IT support tickets. It uses Java 21 and Maven, and it was created in Eclipse/STS (`.project`, `.classpath` and `.settings/` are IDE files and are git-ignored). Comments in `pom.xml` are written in French.
+Ticket-IT is a Spring Boot 4.2 REST API for managing the lifecycle of IT support tickets. It uses Java 17 and Maven, and it was created in Eclipse/STS (`.project`, `.classpath` and `.settings/` are IDE files and are git-ignored). Comments in `pom.xml` are written in French.
 
 ## Commands
 
