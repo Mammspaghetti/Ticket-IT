@@ -2,9 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Ticket } from '../../models/ticket.model';
 import { MatDialog } from '@angular/material/dialog';
 import { TicketService } from '../../services/ticket.service';
+import { TicketExportService } from '../../services/ticket-export.service';
 import { TicketMove, TicketTableComponent } from '../../components/ticket-table/ticket-table.component';
 import { TicketCreateDialogComponent } from '../../components/ticket-create-dialog/ticket-create-dialog.component';
+
 import { TicketTab, TicketToolbarComponent } from '../../components/ticket-toolbar/ticket-toolbar.component';
+import { TicketExportDialogComponent } from '../../components/ticket-export-dialog/ticket-export-dialog.component';
 
 const PAGE_SIZE = 10;
 
@@ -17,6 +20,7 @@ const PAGE_SIZE = 10;
 export class MainPageComponent {
   private readonly ticketService = inject(TicketService);
   private readonly dialog = inject(MatDialog);
+  private readonly exportService = inject(TicketExportService);
 
   readonly activeTab = signal<TicketTab>('ALL');
   readonly page = signal(1);
@@ -62,6 +66,14 @@ export class MainPageComponent {
         else next.delete(t.id);
       }
       return next;
+    });
+  }
+
+  openExport(): void {
+    TicketExportDialogComponent.open(this.dialog, { selectedIds: this.selectedIds() }).subscribe((result) => {
+      if (!result) return;
+      const ids = new Set(result.ids);
+      this.exportService.export(this.ticketService.tickets().filter((t) => ids.has(t.id)), result.format);
     });
   }
 

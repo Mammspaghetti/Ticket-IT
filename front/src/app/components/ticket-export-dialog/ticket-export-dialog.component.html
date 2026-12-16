@@ -1,0 +1,45 @@
+<app-dialog-shell title="Export Ticket" subtitle="Sélectionne les tickets à exporter">
+  <div class="search">
+    <input type="search" placeholder="Rechercher par sujet ou ID…" [value]="search()" (input)="search.set($any($event.target).value)" />
+  </div>
+
+  <div class="list-header">
+    <label class="check-row">
+      <input type="checkbox" [checked]="allVisibleSelected()" (change)="toggleAllVisible()" />
+      <span>Tout sélectionner</span>
+    </label>
+    <span class="muted">{{ selectedIds().size }} sélectionné(s)</span>
+  </div>
+
+  <ul class="list">
+    @for (t of visible(); track t.id) {
+      <li>
+        <label class="check-row">
+          <input type="checkbox" [checked]="selectedIds().has(t.id)" (change)="toggle(t.id)" />
+          <span class="muted code">{{ ticketCode(t) }}</span>
+          <span class="title">{{ t.title }}</span>
+          <span [class]="'badge ' + t.status.toLowerCase()">{{ statusLabels[t.status] }}</span>
+        </label>
+      </li>
+    } @empty {
+      <li class="empty">Aucun ticket trouvé</li>
+    }
+  </ul>
+
+  <fieldset class="formats">
+    <legend>Format</legend>
+    @for (f of formats; track f.key) {
+      <label class="check-row">
+        <input type="radio" name="format" [value]="f.key" [checked]="format() === f.key" (change)="format.set(f.key)" />
+        <span>{{ f.label }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <ng-container dialogActions>
+    <button type="button" class="btn" (click)="cancel()">Cancel</button>
+    <button type="button" class="btn primary" [disabled]="selectedIds().size === 0" (click)="submit()">
+      Export ({{ selectedIds().size }})
+    </button>
+  </ng-container>
+</app-dialog-shell>

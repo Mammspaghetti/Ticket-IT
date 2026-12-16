@@ -1,6 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, computed, input, output } from '@angular/core';
-import { PRIORITY_LABELS, STATUS_LABELS, Ticket } from '../../models/ticket.model';
+import { PRIORITY_LABELS, STATUS_LABELS, Ticket, ticketCode } from '../../models/ticket.model';
 
 export interface TicketMove {
   /** Ticket déplacé */
@@ -25,6 +25,7 @@ export class TicketTableComponent {
 
   readonly statusLabels = STATUS_LABELS;
   readonly priorityLabels = PRIORITY_LABELS;
+  readonly ticketCode = ticketCode;
 
   readonly allSelected = computed(
     () => this.tickets().length > 0 && this.tickets().every((t) => this.selectedIds().has(t.id)),
@@ -34,9 +35,5 @@ export class TicketTableComponent {
     if (event.previousIndex === event.currentIndex) return;
     const list = this.tickets();
     this.moved.emit({ ticket: list[event.previousIndex], target: list[event.currentIndex] });
-  }
-
-  ticketCode(t: Ticket): string {
-    return `TRG-${String(t.id).padStart(3, '0')}`;
   }
 }
