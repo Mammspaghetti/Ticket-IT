@@ -15,3 +15,16 @@ body {
   color: var(--text);
   background: radial-gradient(ellipse at 15% 10%, #0f4c4a 0%, #07090d 55%);
 }
+
+/* Material dialog : thème sombre de l'app (pas de thème Material global) */
+html {
+  --mat-dialog-container-color: #18181b;
+  --mat-dialog-container-shape: 12px;
+  --mat-dialog-subhead-color: var(--text);
+  --mat-dialog-supporting-text-color: var(--text);
+  --mat-dialog-supporting-text-font: inherit;
+  --mat-dialog-supporting-text-size: 13px;
+  --mat-dialog-content-padding: 16px 24px;
+}
+.mat-mdc-dialog-surface { border: 1px solid var(--border); }
+.cdk-overlay-dark-backdrop { background: rgb(0 0 0 / .6); }

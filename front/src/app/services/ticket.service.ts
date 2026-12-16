@@ -1,5 +1,6 @@
+import { moveItemInArray } from '@angular/cdk/drag-drop';
 import { Injectable, signal } from '@angular/core';
-import { Ticket, TicketPriority, TicketStatus } from '../models/ticket.model';
+import { NewTicket, Ticket, TicketPriority, TicketStatus } from '../models/ticket.model';
 
 type Row = [string, string, TicketStatus, string, TicketPriority, string];
 
@@ -43,4 +44,24 @@ export class TicketService {
       assignee,
     })),
   );
+
+  /** Ajoute un ticket en tête de liste. Plus tard : POST /tickets. */
+  create(data: NewTicket): Ticket {
+    const id = Math.max(0, ...this.tickets().map((t) => t.id)) + 1;
+    const ticket: Ticket = { ...data, id, status: 'OPEN' };
+    this.tickets.update((list) => [ticket, ...list]);
+    return ticket;
+  }
+
+  /** Déplace le ticket `ticketId` à la position actuellement occupée par `targetId`. */
+  move(ticketId: number, targetId: number): void {
+    this.tickets.update((list) => {
+      const from = list.findIndex((t) => t.id === ticketId);
+      const to = list.findIndex((t) => t.id === targetId);
+      if (from < 0 || to < 0 || from === to) return list;
+      const next = [...list];
+      moveItemInArray(next, from, to);
+      return next;
+    });
+  }
 }

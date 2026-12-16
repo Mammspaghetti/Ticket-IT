@@ -1,0 +1,8 @@
+<div class="tabs">
+  @for (tab of tabs; track tab.key) {
+    <button type="button" [class.active]="activeTab() === tab.key" (click)="tabChange.emit(tab.key)">
+      {{ tab.label }}
+    </button>
+  }
+</div>
+<button class="btn ghost disabled" disabled title="Bientôt disponible">Filter</button>

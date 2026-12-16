@@ -1,0 +1,45 @@
+<app-dialog-shell title="New ticket" subtitle="Décris le problème à traiter">
+  <form id="ticket-create-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      <span>Subject *</span>
+      <input formControlName="title" placeholder="Ex : la recherche ne renvoie rien" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <small class="error">Le sujet est obligatoire</small>
+      }
+    </label>
+
+    <label>
+      <span>Description</span>
+      <textarea formControlName="description" rows="4"></textarea>
+    </label>
+
+    <div class="row">
+      <label>
+        <span>Category</span>
+        <select formControlName="category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        <span>Priority</span>
+        <select formControlName="priority">
+          @for (p of priorities; track p[0]) {
+            <option [value]="p[0]">{{ p[1] }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <label>
+      <span>Assignee</span>
+      <input formControlName="assignee" placeholder="Non assigné" />
+    </label>
+  </form>
+
+  <ng-container dialogActions>
+    <button type="button" class="btn" (click)="cancel()">Cancel</button>
+    <button type="submit" form="ticket-create-form" class="btn primary">Create</button>
+  </ng-container>
+</app-dialog-shell>

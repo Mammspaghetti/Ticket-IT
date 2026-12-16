@@ -1,0 +1,32 @@
+<table>
+  <thead>
+    <tr>
+      <th class="handle-col"></th>
+      <th class="check"><input type="checkbox" [checked]="allSelected()" (change)="toggleAll.emit()" aria-label="Tout sélectionner" /></th>
+      <th>Ticket ID</th>
+      <th>Subject</th>
+      <th>Assignee</th>
+      <th>Category</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody cdkDropList [cdkDropListData]="tickets()" cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
+    @for (t of tickets(); track t.id) {
+      <tr cdkDrag [cdkDragData]="t" [class.selected]="selectedIds().has(t.id)">
+        <td class="handle-col"><span class="handle" cdkDragHandle title="Déplacer">⠿</span></td>
+        <td class="check"><input type="checkbox" [checked]="selectedIds().has(t.id)" (change)="toggle.emit(t)" [attr.aria-label]="'Sélectionner ' + ticketCode(t)" /></td>
+        <td class="muted">{{ ticketCode(t) }}</td>
+        <td class="subject">{{ t.title }}</td>
+        <td class="muted">{{ t.assignee }}</td>
+        <td><span class="category">{{ t.category }}</span></td>
+        <td><span [class]="'priority ' + t.priority.toLowerCase()">{{ priorityLabels[t.priority] }}</span></td>
+        <td><span [class]="'badge ' + t.status.toLowerCase()">{{ statusLabels[t.status] }}</span></td>
+        <td><button class="btn small disabled" disabled title="Bientôt disponible">...</button></td>
+      </tr>
+    } @empty {
+      <tr><td colspan="9" class="empty">Aucun ticket</td></tr>
+    }
+  </tbody>
+</table>

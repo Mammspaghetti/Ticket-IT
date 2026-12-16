@@ -7,37 +7,11 @@ h1 { margin: 0; font-size: 16px; }
 .btn { background: var(--bg-active); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer; }
 .btn:hover:not(:disabled) { background: var(--bg-hover); }
 .btn.primary { background: #f5f5f5; color: #111; }
-.btn.ghost { background: transparent; }
 .btn.small { padding: 2px 8px; }
 .btn.danger { background: #c4515c; border-color: #c4515c; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 
-.toolbar { display: flex; justify-content: space-between; align-items: center; }
-.tabs { display: flex; gap: 2px; padding: 3px; background: #1d1d20; border-radius: 8px; border: 1px solid var(--border); }
-.tabs button { background: transparent; border: 0; color: var(--text-muted); padding: 5px 14px; border-radius: 6px; font-size: 12px; cursor: pointer; }
-.tabs button.active { background: #4a4a4f; color: var(--text); }
-
 .table-wrap { flex: 1; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-th { text-align: left; font-weight: 500; color: var(--text-muted); padding: 10px 12px; background: #1d1d20; position: sticky; top: 0; }
-td { padding: 11px 12px; border-top: 1px solid var(--border); }
-tr.selected td { background: #1f1f23; }
-.check { width: 36px; }
-.muted { color: var(--text-muted); }
-.subject { font-weight: 500; }
-.category { text-decoration: underline; color: var(--text-muted); }
-.empty { text-align: center; color: var(--text-muted); padding: 30px; }
-
-.priority.critical { color: #ef5350; }
-.priority.high { color: #ffa726; }
-.priority.medium { color: #4f8cff; }
-.priority.low { color: #26a69a; }
-
-.badge { padding: 2px 8px; border-radius: 999px; border: 1px solid; font-size: 11px; }
-.badge.resolved { color: #4ade80; border-color: #1f6b44; background: #12301f; }
-.badge.in_progress { color: #60a5fa; border-color: #1e4a8a; background: #11213a; }
-.badge.open { color: #fbbf24; border-color: #7a5a10; background: #33270a; }
-.badge.closed { color: #a1a1aa; border-color: #3f3f46; background: #232326; }
 
 .selection-bar { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #2a2a2e; border-radius: 10px; font-size: 12px; box-shadow: 0 6px 20px rgb(0 0 0 / .5); }
 .link { background: none; border: 0; color: var(--text-muted); cursor: pointer; font-size: 12px; }

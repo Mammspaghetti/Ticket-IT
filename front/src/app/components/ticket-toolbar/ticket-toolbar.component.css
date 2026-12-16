@@ -1,0 +1,8 @@
+:host { display: flex; justify-content: space-between; align-items: center; }
+.tabs { display: flex; gap: 2px; padding: 3px; background: #1d1d20; border-radius: 8px; border: 1px solid var(--border); }
+.tabs button { background: transparent; border: 0; color: var(--text-muted); padding: 5px 14px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.tabs button.active { background: #4a4a4f; color: var(--text); }
+
+.btn { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--bg-hover); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }

@@ -14,6 +14,9 @@ export interface Ticket {
   assignee: string;
 }
 
+/** Données saisies à la création (id et statut sont attribués automatiquement). */
+export type NewTicket = Omit<Ticket, 'id' | 'status'>;
+
 export const STATUS_LABELS: Record<TicketStatus, string> = {
   OPEN: 'Open',
   IN_PROGRESS: 'In Progress',

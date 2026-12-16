@@ -1,31 +1,24 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { PRIORITY_LABELS, STATUS_LABELS, Ticket, TicketStatus } from '../../models/ticket.model';
+import { Ticket } from '../../models/ticket.model';
+import { MatDialog } from '@angular/material/dialog';
 import { TicketService } from '../../services/ticket.service';
-
-type Tab = 'ALL' | TicketStatus;
+import { TicketMove, TicketTableComponent } from '../../components/ticket-table/ticket-table.component';
+import { TicketCreateDialogComponent } from '../../components/ticket-create-dialog/ticket-create-dialog.component';
+import { TicketTab, TicketToolbarComponent } from '../../components/ticket-toolbar/ticket-toolbar.component';
 
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [],
+  imports: [TicketTableComponent, TicketToolbarComponent],
   selector: 'app-main-page',
   styleUrl: './main-page.component.css',
   templateUrl: './main-page.component.html',
 })
 export class MainPageComponent {
   private readonly ticketService = inject(TicketService);
+  private readonly dialog = inject(MatDialog);
 
-  readonly statusLabels = STATUS_LABELS;
-  readonly priorityLabels = PRIORITY_LABELS;
-  readonly tabs: { key: Tab; label: string }[] = [
-    { key: 'ALL', label: 'All' },
-    { key: 'OPEN', label: STATUS_LABELS.OPEN },
-    { key: 'IN_PROGRESS', label: STATUS_LABELS.IN_PROGRESS },
-    { key: 'RESOLVED', label: STATUS_LABELS.RESOLVED },
-    { key: 'CLOSED', label: STATUS_LABELS.CLOSED },
-  ];
-
-  readonly activeTab = signal<Tab>('ALL');
+  readonly activeTab = signal<TicketTab>('ALL');
   readonly page = signal(1);
   readonly selectedIds = signal<ReadonlySet<number>>(new Set());
 
@@ -43,7 +36,7 @@ export class MainPageComponent {
     () => this.pageTickets().length > 0 && this.pageTickets().every((t) => this.selectedIds().has(t.id)),
   );
 
-  selectTab(tab: Tab): void {
+  selectTab(tab: TicketTab): void {
     this.activeTab.set(tab);
     this.page.set(1);
   }
@@ -72,11 +65,20 @@ export class MainPageComponent {
     });
   }
 
-  clearSelection(): void {
-    this.selectedIds.set(new Set());
+  openCreate(): void {
+    TicketCreateDialogComponent.open(this.dialog).subscribe((data) => {
+      if (!data) return;
+      this.ticketService.create(data);
+      this.activeTab.set('ALL');
+      this.page.set(1);
+    });
   }
 
-  ticketCode(t: Ticket): string {
-    return `TRG-${String(t.id).padStart(3, '0')}`;
+  onMoved({ ticket, target }: TicketMove): void {
+    this.ticketService.move(ticket.id, target.id);
+  }
+
+  clearSelection(): void {
+    this.selectedIds.set(new Set());
   }
 }

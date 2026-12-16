@@ -1,0 +1,17 @@
+<header class="dialog-header">
+  <div>
+    <h2 mat-dialog-title>{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="subtitle">{{ subtitle() }}</p>
+    }
+  </div>
+  <button type="button" class="close" (click)="close()" aria-label="Fermer">✕</button>
+</header>
+
+<mat-dialog-content>
+  <ng-content />
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <ng-content select="[dialogActions]" />
+</mat-dialog-actions>
